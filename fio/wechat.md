@@ -115,7 +115,7 @@ sequenceDiagram
 
 该流程直接使用一次性 `wxBind` 码完成绑定并获取登录态，不经过微信 OAuth 静默授权。
 注册页打开时会调 `GET /wxapi/wechat/bind` 回填昵称头像（有则用），缺昵称的快捷注册短链会在进入页面前先经 `snsapi_userinfo` 授权补充资料。
-扫码未注册时签发的 `wxBind` 会携带本次扫码会话 `state`；注册完成调用 `POST /wxapi/wechat/bind` 时回写该会话并推送，发起二维码的浏览器自动登录（无需重新扫码），前端在 `unregistered` 状态保持 socket 监听，由服务端推送触发自动登录（不轮询）。
+扫码未注册时签发的 `wxBind` 会携带本次扫码会话 `state`；注册完成调用 `POST /wxapi/wechat/bind` 时回写该会话并推送，发起二维码的浏览器自动登录（无需重新扫码），前端在 `unregistered` 状态保持 socket 监听，由服务端推送触发自动登录（不轮询）。此外 learn-api 在扫码标记 `unregistered` 时按 openid 记录会话（`wx_qr_login:openid:<openid>`），绑定成功时兜底升级这些会话，因此即使 wechat 侧没有透传 `qrState`（旧版本部署）也能推送 `scanned`。
 
 ---
 
