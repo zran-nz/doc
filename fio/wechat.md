@@ -483,6 +483,7 @@ work/wechat/                     # 新项目（Node + TypeScript，监听 3000�
 | `allowedOrigins` | 允许的出站来源域名白名单（`https://classcipe.com` = prod / `https://dev.classcipe.com` = dev），用于按来源判定 dev/prod |
 | `siteUrl` | H5 站点（`https://classcipe.cn`）：prod 的落地页站点，同时用于推导本服务基址（`siteUrl + basePath`）与补全菜单 `view.url` |
 | `siteUrlByEnv.dev` / `.dev36` | 按 `/dev` 环境切换的 H5 落地站点（`https://dev.classcipe.com` / `https://dev.acanss.com`），用于未注册快捷注册链接；未列出的环境回落 `siteUrl` |
+| `siteUrlByEnv.devlocal` / `.devsite` | 扫码登录 scene 环境对应的 H5 站点（`devlocal` → `https://dev.acanss.com`，`devsite` → `https://dev.classcipe.com`），保证在哪个开发站点扫码就落到同一站点注册 |
 | `publicUrl` | 可选：本服务对外基址显式覆盖（默认 `siteUrl + basePath`） |
 
 **learn-api（调整后）**
